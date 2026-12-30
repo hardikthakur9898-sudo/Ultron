@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>ULTRON — Exam Study Desk</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#263953;--text:#edf4ff;--muted:#9aacc5;--cyan:#59d9ff;--blue:#668cff;--green:#5de0ad;--gold:#ffd27a;--red:#ff7888}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#18345b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.orb{width:42px;height:42px;border:1px solid var(--cyan);border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-weight:900;box-shadow:0 0 24px #59d9ff33}.brand h1{font-size:20px;letter-spacing:3px;margin:0}.brand small{color:var(--muted);display:block;letter-spacing:1px}
+.status{font-size:12px;color:var(--green);border:1px solid #39745e;border-radius:30px;padding:7px 12px}
+main{max-width:1180px;margin:auto;padding:26px clamp(14px,3vw,32px) 60px}.intro{margin:0 0 22px}.intro h2{font-size:clamp(23px,4vw,34px);margin:0 0 6px}.intro p{color:var(--muted);margin:0;max-width:760px}
+.grid{display:grid;grid-template-columns: minmax(270px, .85fr) minmax(0,1.6fr);gap:18px;align-items:start}.panel{background:linear-gradient(160deg,#142238,#0e1727);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 14px 40px #0002}.panel h3{margin:0 0 12px;font-size:17px}.muted{color:var(--muted)}.drop{border:1.5px dashed #4c759d;border-radius:15px;padding:25px 15px;text-align:center;background:#0b1525}.drop strong{display:block;margin:7px 0}.drop p{color:var(--muted);font-size:13px;margin:5px 0 14px}
+button,.filebtn{border:0;border-radius:10px;background:linear-gradient(110deg,#2876a8,#536de0);color:white;font-weight:700;padding:11px 15px;cursor:pointer;font-size:14px}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#1a2b42;border:1px solid #344b68;color:var(--text)}.green{background:linear-gradient(110deg,#147b67,#239b83)}.danger{background:#43212b;border:1px solid #713744;color:#ffc0c8}
+input[type=file]{display:none}.filelist{margin-top:14px;display:grid;gap:8px}.file{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 10px;background:#0c1625;border:1px solid #243750;border-radius:10px;font-size:13px}.file span{overflow-wrap:anywhere}.file small{color:var(--muted);white-space:nowrap}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.progress{height:7px;background:#23344b;border-radius:9px;overflow:hidden;margin-top:13px;display:none}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .2s}
+.note{border:1px solid #34516c;background:#10243a;padding:11px 12px;border-radius:11px;color:#c8dcf2;font-size:13px;margin-top:14px}
+.workspace{min-height:460px}.empty{min-height:390px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:25px}.empty .symbol{font-size:44px;color:#507a9c}.toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:15px}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{background:#0b1525;border:1px solid #2c405b;color:#b8c8dc;padding:8px 12px}.tab.active{background:#183a56;border-color:var(--cyan);color:white}
+#results{display:none}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 18px}.stat{background:#0b1525;border:1px solid #253a55;padding:11px;border-radius:11px}.stat b{font-size:20px;display:block;color:var(--cyan)}.stat small{color:var(--muted)}
+.content{white-space:normal;overflow-wrap:anywhere}.content h4{color:var(--cyan);margin:20px 0 7px}.content p{color:#d9e5f4}.content li{margin:7px 0}.content ul{padding-left:21px}.highlight{border-left:3px solid var(--gold);padding:9px 12px;background:#29251a;border-radius:0 9px 9px 0;margin:9px 0}.question{border:1px solid #2b4762;background:#0c1929;padding:12px;border-radius:10px;margin:8px 0}.question b{color:#b9dfff}.footer{text-align:center;color:#71849e;font-size:12px;margin-top:28px}
+textarea{width:100%;min-height:130px;background:#091321;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.timer strong{font-size:27px;color:var(--green);font-variant-numeric:tabular-nums}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.workspace{min-height:350px}.empty{min-height:250px}.stats{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="orb">U</div><div><h1>ULTRON</h1><small>EXAM STUDY DESK</small></div></div><div class="status">● LOCAL PDF STUDY MODE</div></header>
+<main>
+<section class="intro"><h2>Turn your PDFs into a study plan.</h2><p>Upload your class notes, modules or textbook PDFs. ULTRON extracts the text and creates structured revision notes, key points and practice questions in your browser.</p></section>
+<div class="grid">
+<section class="panel">
+<h3>01 / Add your study material</h3>
+<div class="drop" id="drop">
+<div style="font-size:32px">▤</div><strong>Drop PDF files here</strong><p>or choose one or more PDFs from your phone</p>
+<label class="filebtn" for="pdfs">Choose PDF files</label><input id="pdfs" type="file" accept="application/pdf,.pdf" multiple>
+</div>
+<div id="filelist" class="filelist"><p class="muted" style="font-size:13px">No PDFs selected yet.</p></div>
+<div class="actions"><button id="analyze" class="green" disabled>Prepare my study notes</button><button id="clear" class="secondary" disabled>Clear files</button></div>
+<div class="progress" id="progress"><div id="bar"></div></div>
+<div id="statusText" class="muted" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+<div class="note"><b>Privacy:</b> PDF text is processed in this browser. It is not sent to an AI service or uploaded to a server by this page.</div>
+<div class="note"><b>Honest limitation:</b> This version does not use AI. It builds revision notes from extracted text, headings and important sentences. Scanned/image-only PDFs need OCR and may produce little or no text.</div>
+<h3 style="margin-top:22px">02 / Focus timer</h3>
+<div class="timer"><strong id="clock">25:00</strong><button id="startTimer">Start</button><button id="resetTimer" class="secondary">Reset</button></div>
+</section>
+<section class="panel workspace">
+<div id="empty" class="empty"><div><div class="symbol">✦</div><h3>Your study desk is ready</h3><p>Upload PDFs and tap <b>Prepare my study notes</b>.<br>Notes will appear here.</p></div></div>
+<div id="results">
+<div class="toolbar"><div><h3 style="margin:0">Your exam preparation pack</h3><small id="docSummary" class="muted"></small></div><button id="download" class="secondary">Download notes (.txt)</button></div>
+<div class="stats"><div class="stat"><b id="pages">0</b><small>Pages read</small></div><div class="stat"><b id="words">0</b><small>Words extracted</small></div><div class="stat"><b id="topics">0</b><small>Topics detected</small></div></div>
+<div class="tabs"><button class="tab active" data-tab="notes">Revision notes</button><button class="tab" data-tab="key">Key points</button><button class="tab" data-tab="questions">Practice questions</button><button class="tab" data-tab="source">Extracted text</button></div>
+<div class="content" id="tabContent"></div>
+</div>
+</section>
+</div>
+<div class="footer">ULTRON • Your personal exam study desk • Keep your original PDFs as the source of truth.</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(() => {
+const $=id=>document.getElementById(id);
+const input=$('pdfs'), files=[], docs=[];
+let activeTab='notes', outputText='', timer=1500, timerId=null;
+if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderFiles(){
+ $('filelist').innerHTML=files.length?files.map((f,i)=>`<div class="file"><span>📄 ${escapeHTML(f.name)}</span><small>${(f.size/1024/1024).toFixed(2)} MB</small></div>`).join(''):'<p class="muted" style="font-size:13px">No PDFs selected yet.</p>';
+ $('analyze').disabled=!files.length;$('clear').disabled=!files.length;
+}
+function addFiles(list){for(const f of list){if(f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf')){if(!files.some(x=>x.name===f.name&&x.size===f.size))files.push(f);}}renderFiles();}
+input.addEventListener('change',e=>{addFiles(e.target.files);input.value='';});
+['dragenter','dragover'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').style.borderColor='#59d9ff';}));
+['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').style.borderColor='#4c759d';}));
+$('drop').addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+$('clear').onclick=()=>{files.length=0;docs.length=0;renderFiles();$('statusText').textContent='';};
+function cleanText(s){return s.replace(/\u0000/g,' ').replace(/[ \t]+/g,' ').replace(/\s+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();}
+function sentences(text){return text.replace(/\n+/g,' ').match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];}
+function scoreSentence(s){let t=s.trim(),w=t.split(/\s+/).length;if(w<8||w>55)return -5;let score=0;if(/\b(is defined as|refers to|is called|consists of|process|method|principle|law|theorem|formula|advantages?|applications?|causes?|types?|function|important|therefore|hence|because)\b/i.test(t))score+=3;if(/\d|=|%|:/ .test(t))score+=1;if(t.length>75)score+=1;if(/^(figure|table|chapter|page)\b/i.test(t))score-=4;return score;}
+function titleCase(s){return s.replace(/\s+/g,' ').trim().slice(0,100);}
+function extractTopics(text){
+ const lines=text.split('\n').map(x=>x.trim()).filter(x=>x.length>2&&x.length<100);
+ const found=[];
+ for(const line of lines){if(line.length<75&&(/^(chapter|unit|module|topic|experiment|[0-9]+(\.[0-9]+)*[\s.)-]+|[A-Z][A-Z0-9 ,&()/-]{5,})/i.test(line))){let t=line.replace(/^(chapter|unit|module|topic)\s*[\d:.-]*/i,'').trim();if(t.length>3&&!found.some(x=>x.toLowerCase()===t.toLowerCase()))found.push(titleCase(line));}}
+ return found.slice(0,45);
+}
+function makeStudy(d){
+ const text=d.text, ss=sentences(text).map(s=>s.trim()).filter(Boolean);
+ const ranked=ss.map((s,i)=>({s,i,score:scoreSentence(s)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+ const key=ranked.slice(0,Math.min(18,Math.max(8,Math.ceil(ss.length*.08)))).sort((a,b)=>a.i-b.i).map(x=>x.s);
+ const topics=extractTopics(text);
+ const paras=text.split(/\n{2,}/).map(x=>x.trim()).filter(x=>x.length>90);
+ const summary=paras.slice(0,Math.min(10,paras.length)).map(p=>p.length>650?p.slice(0,647)+'…':p);
+ const qs=[];
+ topics.slice(0,15).forEach(t=>{qs.push(`Explain ${t.replace(/^[\d.]+\s*/,'')}.`);qs.push(`Write a short note on ${t.replace(/^[\d.]+\s*/,'')}.`);});
+ key.slice(0,8).forEach(s=>{let short=s.length>150?s.slice(0,147)+'…':s;qs.push(`Explain the following concept in your own words: “${short}”`);});
+ return {key,topics,summary,qs};
+}
+async function readPDF(file){
+ const data=await file.arrayBuffer(),pdf=await pdfjsLib.getDocument({data}).promise;
+ let pages=[];
+ for(let p=1;p<=pdf.numPages;p++){
+  const page=await pdf.getPage(p),content=await page.getTextContent();
+  let lastY=null,line='';
+  const lines=[];
+  for(const item of content.items){if(!item.str)continue;const y=item.transform?Math.round(item.transform[5]):null;if(lastY!==null&&y!==null&&Math.abs(y-lastY)>3){if(line.trim())lines.push(line.trim());line='';}line+=(line?' ':'')+item.str;lastY=y;}
+  if(line.trim())lines.push(line.trim());pages.push(lines.join('\n'));
+  $('bar').style.width=(p/pdf.numPages*100)+'%';
+ }
+ return {name:file.name,pages:pdf.numPages,text:cleanText(pages.join('\n\n'))};
+}
+function buildNotes(){
+ const all=docs.map(d=>({d,s:makeStudy(d)}));
+ let html='';
+ all.forEach(({d,s})=>{
+  html+=`<h4>${escapeHTML(d.name)}</h4>`;
+  html+='<p><b>Quick overview</b></p>';
+  if(s.summary.length)html+=s.summary.map(x=>`<p>${escapeHTML(x)}</p>`).join('');
+  else html+='<p class="muted">Not enough paragraph text was extracted for an overview.</p>';
+  html+='<p><b>Detected headings / topics</b></p>';
+  html+=s.topics.length?'<ul>'+s.topics.map(x=>`<li>${escapeHTML(x)}</li>`).join('')+'</ul>':'<p class="muted">No clear headings detected. Review the key points below.</p>';
+  html+='<p><b>Revision checklist</b></p><ul>'+s.key.map(x=>`<li>${escapeHTML(x)}</li>`).join('')+'</ul>';
+ });
+ return html;
+}
+function renderTab(){
+ const all=docs.map(d=>({d,s:makeStudy(d)}));let html='';
+ if(activeTab==='notes')html=buildNotes();
+ if(activeTab==='key')all.forEach(({d,s})=>{html+=`<h4>${escapeHTML(d.name)}</h4>`+(s.key.length?s.key.map(x=>`<div class="highlight">${escapeHTML(x)}</div>`).join(''):'<p>No strong key sentences detected.</p>');});
+ if(activeTab==='questions')all.forEach(({d,s})=>{html+=`<h4>${escapeHTML(d.name)}</h4>`+(s.qs.length?s.qs.map((q,i)=>`<div class="question"><b>Q${i+1}.</b> ${escapeHTML(q)}</div>`).join(''):'<p>Not enough text to suggest questions.</p>')+'<p class="muted">These are practice prompts inferred from headings and key sentences, not guaranteed exam questions.</p>';});
+ if(activeTab==='source')html=docs.map(d=>`<h4>${escapeHTML(d.name)}</h4><pre style="white-space:pre-wrap;color:#cbd9ea;font:13px/1.6 inherit">${escapeHTML(d.text.slice(0,120000))}${d.text.length>120000?'\n\n[Preview truncated]':''}</pre>`).join('');
+ $('tabContent').innerHTML=html;
+}
+$('results').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;$('results').querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));renderTab();});
+$('analyze').onclick=async()=>{
+ if(!window.pdfjsLib){$('statusText').textContent='PDF reader could not load. Check your internet connection and reload this page.';return;}
+ docs.length=0;$('analyze').disabled=true;$('progress').style.display='block';$('bar').style.width='0%';
+ try{
+  for(let i=0;i<files.length;i++){ $('statusText').textContent=`Reading ${files[i].name} (${i+1}/${files.length})…`;const d=await readPDF(files[i]);docs.push(d);}
+  const totalPages=docs.reduce((n,d)=>n+d.pages,0),totalWords=docs.reduce((n,d)=>n,d.text.split(/\s+/).filter(Boolean).length);
+  const topicCount=docs.reduce((n,d)=>n+makeStudy(d).topics.length,0);
+  $('pages').textContent=totalPages;$('words').textContent=totalWords.toLocaleString();$('topics').textContent=topicCount;
+  $('docSummary').textContent=`${docs.length} PDF file(s) processed`;
+  $('empty').style.display='none';$('results').style.display='block';activeTab='notes';$('results').querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='notes'));renderTab();
+  outputText=makeDownloadText();$('statusText').textContent='Study pack prepared. Check the notes and verify them against your original PDFs.';
+ }catch(err){console.error(err);$('statusText').textContent='Could not read one of the PDFs. Try a text-based PDF or a smaller file. Details: '+err.message;}
+ finally{$('progress').style.display='none';$('analyze').disabled=!files.length;}
+};
+function makeDownloadText(){
+ let out='ULTRON — EXAM REVISION NOTES\nGenerated from uploaded PDFs using browser-based text extraction. Verify all details against the original files.\n\n';
+ docs.forEach(d=>{const s=makeStudy(d);out+=`\n\n========== ${d.name} ==========\n\nOVERVIEW\n${s.summary.join('\n\n')}\n\nTOPICS\n${s.topics.join('\n')}\n\nKEY POINTS\n${s.key.map((x,i)=>`${i+1}. ${x}`).join('\n')}\n\nPRACTICE QUESTIONS\n${s.qs.map((x,i)=>`${i+1}. ${x}`).join('\n')}\n`;});
+ return out;
+}
+$('download').onclick=()=>{const blob=new Blob([makeDownloadText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ULTRON-Exam-Revision-Notes.txt';a.click();URL.revokeObjectURL(url);};
+function showClock(){ $('clock').textContent=String(Math.floor(timer/60)).padStart(2,'0')+':'+String(timer%60).padStart(2,'0');}
+$('startTimer').onclick=()=>{if(timerId){clearInterval(timerId);timerId=null;$('startTimer').textContent='Resume';return;} $('startTimer').textContent='Pause';timerId=setInterval(()=>{timer--;showClock();if(timer<=0){clearInterval(timerId);timerId=null;$('startTimer').textContent='Start';alert('Focus session complete. Take a short break!');}},1000);};
+$('resetTimer').onclick=()=>{if(timerId)clearInterval(timerId);timerId=null;timer=1500;showClock();$('startTimer').textContent='Start';};showClock();
+})();
+</script>
+</body>
+</html>
